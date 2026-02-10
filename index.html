@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>نوستالجيا رمضان 🌙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100svh;
+    background: radial-gradient(circle at top, #1e3c72, #0a192f);
+    font-family: 'Cairo', sans-serif;
+    color: white;
+}
+
+/* ===== كل الشاشات ===== */
+.screen {
+    min-height: 100svh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* ===== محتوى متمركز ===== */
+.center-box {
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+}
+
+h1 {
+    color: #ffd369;
+    margin-bottom: 15px;
+}
+
+p {
+    line-height: 1.9;
+    font-size: 1.05rem;
+}
+
+button {
+    margin-top: 25px;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 30px;
+    background: #ffd369;
+    color: #1e3c72;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    animation: pulse 1.5s infinite alternate;
+}
+
+/* ===== الورقة البيضا (كما كانت) ===== */
+.card {
+    background: white;
+    color: #333;
+    padding: 28px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    text-align: right;
+}
+
+/* ===== شاشة 3 فقط (البرنامج) ===== */
+#s3 {
+    align-items: flex-start;
+    padding-top: 40px;
+}
+
+.program-scroll {
+    width: 90%;
+    max-width: 380px;
+    max-height: 90svh;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 40px;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.program-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.program-item {
+    margin-bottom: 24px;
+    padding-right: 16px;
+    border-right: 4px solid #ffd369;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.35s ease;
+    text-align: right;
+}
+
+.program-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.time {
+    color: #ffd369;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* ===== أنيميشن ===== */
+@keyframes pulse {
+    from { transform: scale(0.95); }
+    to { transform: scale(1.1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة 1 -->
+<div class="screen active" id="s1">
+    <div class="center-box">
+        <div class="icon">🌙</div>
+        <h1>رمضان كريم</h1>
+        <p>
+            كل سنة وانتوا طيبين ومظئططين ✨  
+            مبسوطين إنكم معانا  
+            ومستنيين نقضي سوا  
+            يوم رمضاني مختلف
+        </p>
+        <button onclick="next(2)">كمل 🤍</button>
+    </div>
+</div>
+
+<!-- شاشة 2 -->
+<div class="screen" id="s2">
+    <div class="center-box">
+        <div class="icon">🏮</div>
+        <h1>نوستالجيا رمضان</h1>
+        <p>
+            اليوم ده معمول علشان نرجع شوية  
+            للذكريات الحلوة  
+            ونعيش روح رمضان بهدوء  
+            ومن غير استعجال
+        </p>
+        <button onclick="next(3)">تفاصيل اليوم 🕰️</button>
+    </div>
+</div>
+
+<!-- شاشة 3 -->
+<div class="screen" id="s3">
+    <div class="program-scroll" id="programScroll">
+        <div class="icon" style="text-align:center">🕰️</div>
+        <h1 style="text-align:center">برنامج اليوم</h1>
+
+        <div id="programList"></div>
+
+        <div style="text-align:center">
+            <button id="finalBtn" style="display:none" onclick="next(4)">
+                نكمّل 🌙
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- شاشة 4 -->
+<div class="screen" id="s4">
+    <div class="center-box">
+        <div class="icon">📄</div>
+        <h1>تنويه مهم</h1>
+        <p>
+            في الآخر  
+            فيه ورقة مهمة  
+            ياريت تبصّوا عليها كويس 🤍
+        </p>
+        <button onclick="next(5)">الملاحظات 📝</button>
+    </div>
+</div>
+
+<!-- ✅ شاشة 5 (الورقة البيضا – التغيير الوحيد) -->
+<div class="screen" id="s5">
+    <div class="center-box">
+        <div class="icon">📝</div>
+
+        <div class="card">
+            <p style="font-weight: bold; margin-bottom: 10px;">
+                علشان اليوم يكون مريح:
+            </p>
+            <ul>
+                <li>اليوم هيكون طويل، فلبس مريح جدًا</li>
+                <li>الالتزام بالوقت مهم علشان تحضروا البرنامج كامل</li>
+                <li>هاتوا معاكم Yoga Mat أو سجادة صلاة</li>
+                <li>Dish Party: اختار أكلة بتمثلك حاجة</li>
+                <li>في الآخر كل حد هياخد بوكس مفاجآت 🌸</li>
+            </ul>
+        </div>
+
+        <button onclick="next(6)">الأخيرة 🌙</button>
+    </div>
+</div>
+
+<!-- شاشة 6 -->
+<div class="screen" id="s6">
+    <div class="center-box">
+        <div class="icon">🤍</div>
+        <p>
+            شكرًا إنكم اخترتوا تشاركونا اليوم ده  
+            ونتمنى تكون تجربة لطيفة  
+            وتفضل في الذاكرة
+        </p>
+        <h1>رمضان كريم 🌙</h1>
+    </div>
+</div>
+
+<script>
+const steps = [
+  { time: "1:00 – 1:30", text: "نتجمع كلنا ونحضّر نفسنا لليوم" },
+    { time: "1:30 – 2:00", text: "نتعرف على بعض ونكسر الحواجز" },
+    { time: "2:00 – 3:30", text: "جلسة حكي – نوستالجيا رمضان" },
+    { time: "3:30 – 4:00", text: "بريك خفيف ☕" },
+    { time: "4:00 – 6:00", text: "تحضير زينة رمضان (Art Therapy)" },
+    { time: "6:00 – 6:30", text: "Dish Party (عشا)" },
+    { time: "6:30 – 7:30", text: "جلسة سكينة بالشموع" },
+    { time: "7:30 – 8:30", text: "جلسة «مساحة»" }
+];
+
+let index = 0;
+let timer;
+
+function startProgram() {
+    addStep();
+    timer = setInterval(addStep, 1000);
+}
+
+function addStep() {
+    const list = document.getElementById("programList");
+    const scrollBox = document.getElementById("programScroll");
+
+    if (index < steps.length) {
+        const item = document.createElement("div");
+        item.className = "program-item";
+        item.innerHTML = `
+            <div class="time">${steps[index].time}</div>
+            <div>${steps[index].text}</div>
+        `;
+        list.appendChild(item);
+
+        requestAnimationFrame(() => {
+            item.classList.add("show");
+            scrollBox.scrollTop = scrollBox.scrollHeight;
+        });
+
+        index++;
+    } else {
+        clearInterval(timer);
+        const btn = document.getElementById("finalBtn");
+        btn.style.display = "inline-block";
+        setTimeout(() => {
+            scrollBox.scrollTop = scrollBox.scrollHeight;
+        }, 100);
+    }
+}
+
+function next(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('s' + n).classList.add('active');
+    if (n === 3) startProgram();
+}
+</script>
+
+</body>
+</html>
